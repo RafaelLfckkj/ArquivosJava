@@ -6,12 +6,8 @@ import java.io.IOException;
 public class Program {
     public static void main(String[] args) {
         String path = "C:\\Users\\Rafax\\Downloads\\CursosUdemy\\Java\\int.txt";
-        FileReader fr = null;
-        BufferedReader br = null;
 
-        try {
-            fr = new FileReader(path);
-            br = new BufferedReader(fr);
+        try (BufferedReader br = new BufferedReader(new FileReader(path))){
 
             String line = br.readLine();
 
@@ -21,18 +17,6 @@ public class Program {
             }
         } catch (IOException e) {
             System.out.println("erro: " + e.getMessage());
-        } finally {
-            try {
-
-                if (br != null) {
-                    br.close();
-                }
-                if (fr != null) {
-                    fr.close();
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
         }
 
         
